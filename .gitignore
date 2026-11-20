@@ -1,0 +1,11 @@
+*.iso
+*.img
+*.qcow2
+*.vdi
+*.vmdk
+*.log
+sources/
+downloads/
+build-output/
+artifacts/*
+!artifacts/.gitkeep
