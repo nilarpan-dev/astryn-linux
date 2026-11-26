@@ -115,3 +115,24 @@ For the current developer-preview QEMU instructions, see
 **Note:** Astryn does not yet provide a public bootable ISO or a
 reproducible clean-machine installation workflow. The guide
 explains the current development VM requirements and limitations.
+
+## Astryn Terminal Banner
+
+Astryn Linux — Midnight Edition includes a custom terminal banner
+that displays system information with Astryn branding.
+
+Run it from the project directory inside Astryn:
+
+    ./scripts/astryn-banner.sh
+
+The banner displays:
+- Astryn Linux operating-system name
+- Kernel version
+- System architecture
+- Desktop environment
+- Init system
+- Shell
+- Creator credit: Nilarpan Guha Niyogi
+
+The script uses Bash and standard system commands and does not
+require additional package installation.
