@@ -1,0 +1,18 @@
+name: Validate repository
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shell-and-whitespace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: bash -n scripts/run-builder.sh scripts/run-astryn.sh
+
+      - name: Check whitespace errors
+        run: git diff --check

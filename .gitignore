@@ -1,11 +1,48 @@
-*.iso
-*.img
+# Local VM disks, installer images, and firmware state
+/build/
+/build-output/
+/downloads/
+/sources/
+*.qcow
 *.qcow2
+*.img
+*.iso
 *.vdi
 *.vmdk
+*.vhd
+*.vhdx
+*.fd
+
+# Build output and logs
 *.log
-sources/
-downloads/
-build-output/
+*.tmp
+*.swp
+*~
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+ssh_host_*_key
+.ssh/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated artifacts; keep the placeholder
 artifacts/*
 !artifacts/.gitkeep
