@@ -106,3 +106,12 @@ See [SECURITY.md](SECURITY.md). The current development VM contains machine-spec
 ## Licensing
 
 A project-wide license for original Astryn-authored material has not yet been selected. Until a `LICENSE` file is added, do not assume that the original Astryn code, documentation, or artwork is licensed for reuse or redistribution. Third-party components remain under their respective upstream licenses.
+
+## Installing and running with QEMU
+
+For the current developer-preview QEMU instructions, see
+[QEMU Installation Guide](docs/INSTALL-QEMU.md).
+
+**Note:** Astryn does not yet provide a public bootable ISO or a
+reproducible clean-machine installation workflow. The guide
+explains the current development VM requirements and limitations.
