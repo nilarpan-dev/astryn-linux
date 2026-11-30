@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Astryn Desktop Digital Clock
+Comment=macOS-style desktop digital clock widget
+Exec=/usr/local/bin/astryn-aurora-clock
+OnlyShowIn=XFCE;
+RunHook=0
+StartupNotify=false
+Terminal=false
+Hidden=false

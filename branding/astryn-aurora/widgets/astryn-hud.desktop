@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Astryn Aurora HUD
+Comment=System Monitor & Quick Actions Widget
+Exec=/usr/local/bin/astryn-aurora-widgets
+Icon=astryn-logo
+Terminal=false
+Categories=System;

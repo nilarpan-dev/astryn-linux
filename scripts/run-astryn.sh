@@ -33,5 +33,5 @@ exec qemu-system-x86_64 \
     -audiodev pa,id=audio0 \
     -device intel-hda,id=sound0 \
     -device hda-duplex,audiodev=audio0,bus=sound0.0 \
-    -device virtio-vga \
+    -device virtio-vga,xres=1920,yres=1080 \
     -display gtk,show-cursor=on

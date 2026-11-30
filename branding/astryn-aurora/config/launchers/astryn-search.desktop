@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Search Applications
+Comment=Search and launch applications
+Exec=xfce4-appfinder --collapsed
+Icon=system-search
+Terminal=false
+Categories=Utility;

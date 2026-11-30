@@ -1,0 +1,30 @@
+# Astryn Aurora GTK 2.0 fallback palette
+gtk-color-scheme = "bg_color:#091120\nfg_color:#EDF7FF\nbase_color:#060B16\ntext_color:#EDF7FF\nselected_bg_color:#17A589\nselected_fg_color:#FFFFFF\ntooltip_bg_color:#102238\ntooltip_fg_color:#EDF7FF"
+
+style "aurora-default" {
+    bg[NORMAL]      = @bg_color
+    bg[PRELIGHT]    = "#132942"
+    bg[ACTIVE]      = "#143D4D"
+    bg[SELECTED]    = @selected_bg_color
+    bg[INSENSITIVE] = "#0B1526"
+
+    fg[NORMAL]      = @fg_color
+    fg[PRELIGHT]    = "#2CF5B4"
+    fg[ACTIVE]      = "#FFFFFF"
+    fg[SELECTED]    = @selected_fg_color
+    fg[INSENSITIVE] = "#687E9E"
+
+    base[NORMAL]      = @base_color
+    base[PRELIGHT]    = "#0F1D32"
+    base[ACTIVE]      = "#143D4D"
+    base[SELECTED]    = @selected_bg_color
+    base[INSENSITIVE] = "#080E1A"
+
+    text[NORMAL]      = @text_color
+    text[PRELIGHT]    = "#FFFFFF"
+    text[ACTIVE]      = "#FFFFFF"
+    text[SELECTED]    = @selected_fg_color
+    text[INSENSITIVE] = "#687E9E"
+}
+
+class "GtkWidget" style "aurora-default"

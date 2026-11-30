@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Power & Session
+Comment=Shut Down, Restart, Suspend, or Log Out
+Exec=/usr/local/bin/astryn-power-menu
+Icon=system-shutdown
+Terminal=false
+Categories=System;

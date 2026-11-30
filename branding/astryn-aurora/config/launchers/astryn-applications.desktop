@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Applications
+Comment=Search and launch installed applications
+Exec=xfce4-appfinder
+Icon=view-app-grid
+Terminal=false
+Categories=Utility;

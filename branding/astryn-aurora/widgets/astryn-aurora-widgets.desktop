@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Astryn Home Screen Widgets
+Comment=Live system monitor and quick actions widget on desktop
+Exec=/usr/local/bin/astryn-aurora-widgets
+OnlyShowIn=XFCE;
+RunHook=0
+StartupNotify=false
+Terminal=false
+Hidden=false

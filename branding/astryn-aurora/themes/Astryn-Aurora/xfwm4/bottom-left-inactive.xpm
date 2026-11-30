@@ -1,0 +1,9 @@
+/* XPM */
+static char * bottom_left_inactive_xpm[] = {
+"3 3 2 1",
+"b	c #22364F",
+"g	c #09101C",
+"bgg",
+"bgg",
+"bbb"
+};

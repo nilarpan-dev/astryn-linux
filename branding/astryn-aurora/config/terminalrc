@@ -1,0 +1,24 @@
+[Configuration]
+FontName=DejaVu Sans Mono 10
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscBordersDefault=TRUE
+MiscCursorBlinks=TRUE
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_IBEAM
+MiscDefaultGeometry=100x30
+MiscInheritGeometry=FALSE
+MiscMenubarDefault=TRUE
+MiscMouseAutohide=FALSE
+MiscToolbarDefault=FALSE
+MiscHighlightUrls=TRUE
+MiscShowUnsafePasteDialog=TRUE
+BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
+BackgroundDarkness=0.930000
+ColorForeground=#EDF7FF
+ColorBackground=#080F1D
+ColorCursor=#36DDF5
+ColorSelection=#159A84
+ColorSelectionUseDefault=FALSE
+ColorPalette=#080F1D;#FF6B9D;#2CF5B4;#F7D060;#267DFF;#A47CFF;#36DDF5;#EDF7FF;#253B59;#FF8FB5;#5CFFC8;#FFE28A;#5EA0FF;#BD9FFF;#72EBFF;#FFFFFF
+TitleMode=TERMINAL_TITLE_REPLACE
+TitleInitial=Astryn Terminal

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Files
+Comment=Browse files with Thunar
+Exec=exo-open --launch FileManager
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;
