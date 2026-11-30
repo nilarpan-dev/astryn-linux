@@ -1,0 +1,44 @@
+# Astryn Midnight Aurora — GRUB2 Bootloader Theme
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#080F1D"
+terminal-box: "terminal_box_*.png"
+
++ label {
+    top = 12%
+    left = 0%
+    width = 100%
+    align = "center"
+    text = "ASTRYN LINUX — MIDNIGHT AURORA"
+    color = "#36DDF5"
+}
+
++ label {
+    top = 17%
+    left = 0%
+    width = 100%
+    align = "center"
+    text = "Lightweight. Secure. Elegant."
+    color = "#2CF5B4"
+}
+
++ boot_menu {
+    left = 20%
+    top = 34%
+    width = 60%
+    height = 38%
+    item_color = "#8DA4C4"
+    selected_item_color = "#FFFFFF"
+    item_height = 32
+    item_padding = 8
+    item_spacing = 6
+}
+
++ label {
+    top = 86%
+    left = 0%
+    width = 100%
+    align = "center"
+    text = "Creator: Nilarpan Guha Niyogi   •   Use ↑/↓ to select, Enter to boot"
+    color = "#8DA4C4"
+}

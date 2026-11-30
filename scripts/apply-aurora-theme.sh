@@ -135,6 +135,7 @@ install -d -m 755 \
     "${TARGET}/etc/profile.d" \
     "${TARGET}/usr/local/bin" \
     "${TARGET}/usr/local/libexec" \
+    "${TARGET}/boot/grub/themes/astryn-aurora" \
     "${TARGET}/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
     "${TARGET}/etc/skel/.config/xfce4/terminal" \
     "${TARGET}/etc/skel/.config/gtk-3.0"
@@ -167,8 +168,15 @@ install -m 644 "$AURORA_DIR/config/gtk3-settings.ini" "${TARGET}/etc/gtk-3.0/set
 install -m 644 "$AURORA_DIR/config/lightdm-gtk-greeter.conf" "${TARGET}/etc/lightdm/lightdm-gtk-greeter.conf"
 install -m 644 "$AURORA_DIR/config/10-astryn-display.conf" "${TARGET}/etc/X11/xorg.conf.d/10-astryn-display.conf"
 install -m 644 "$AURORA_DIR/power/10-astryn-power.rules" "${TARGET}/etc/polkit-1/rules.d/10-astryn-power.rules"
+if [[ -d "${TARGET}/etc/pam.d" ]]; then
+    printf 'auth    include system-auth\naccount include system-account\n' > "${TARGET}/etc/pam.d/sudo"
+    chmod 644 "${TARGET}/etc/pam.d/sudo"
+fi
 install -m 644 "$AURORA_DIR/widgets/astryn-aurora-clock.desktop" "${TARGET}/etc/xdg/autostart/astryn-aurora-clock.desktop"
 install -m 644 "$AURORA_DIR/widgets/astryn-aurora-widgets.desktop" "${TARGET}/etc/xdg/autostart/astryn-aurora-widgets.desktop"
+install -m 755 "$AURORA_DIR/tools/which" "${TARGET}/usr/bin/which"
+install -m 644 "$AURORA_DIR/grub/theme.txt" "${TARGET}/boot/grub/themes/astryn-aurora/theme.txt"
+install -m 644 "$AURORA_DIR/grub/background.png" "${TARGET}/boot/grub/themes/astryn-aurora/background.png"
 if [[ -d "${TARGET}/usr/lib/systemd/system" ]]; then
     install -m 644 "$AURORA_DIR/config/astryn-ssh-keygen.service" "${TARGET}/usr/lib/systemd/system/astryn-ssh-keygen.service"
     install -d -m 755 "${TARGET}/etc/systemd/system/multi-user.target.wants"
@@ -181,11 +189,15 @@ if [[ -x "${TARGET}/usr/bin/gcc" ]]; then
     cp -f "$AURORA_DIR/power/astryn-power-menu.c" "${TARGET}/tmp/astryn-power-menu.c"
     cp -f "$AURORA_DIR/widgets/astryn-aurora-clock.c" "${TARGET}/tmp/astryn-aurora-clock.c"
     cp -f "$AURORA_DIR/widgets/astryn-aurora-widgets.c" "${TARGET}/tmp/astryn-aurora-widgets.c"
+    cp -f "$AURORA_DIR/tools/astryn-sudo.c" "${TARGET}/tmp/astryn-sudo.c"
+    cp -f "$AURORA_DIR/tools/astryn-ctl.c" "${TARGET}/tmp/astryn-ctl.c"
     if [[ -z "$TARGET" ]]; then
         gcc -O2 -Wall -Wextra /tmp/astryn-power-helper.c -o /usr/local/libexec/astryn-power-helper
         gcc -O2 -Wall -Wextra /tmp/astryn-power-menu.c -o /usr/local/bin/astryn-power-menu $(pkg-config --cflags --libs gtk+-3.0)
         gcc -O2 -Wall -Wextra /tmp/astryn-aurora-clock.c -o /usr/local/bin/astryn-aurora-clock $(pkg-config --cflags --libs gtk+-3.0)
         gcc -O2 -Wall -Wextra /tmp/astryn-aurora-widgets.c -o /usr/local/bin/astryn-aurora-widgets $(pkg-config --cflags --libs gtk+-3.0)
+        gcc -O2 -Wall -Wextra /tmp/astryn-sudo.c -o /usr/bin/sudo -lpam -lpam_misc
+        gcc -O2 -Wall -Wextra /tmp/astryn-ctl.c -o /usr/local/bin/astryn-ctl $(pkg-config --cflags --libs gtk+-3.0)
     else
         chroot "$TARGET" /bin/bash -c '
             set -e
@@ -194,12 +206,20 @@ if [[ -x "${TARGET}/usr/bin/gcc" ]]; then
             gcc -O2 -Wall -Wextra /tmp/astryn-power-menu.c -o /usr/local/bin/astryn-power-menu $GTK_FLAGS
             gcc -O2 -Wall -Wextra /tmp/astryn-aurora-clock.c -o /usr/local/bin/astryn-aurora-clock $GTK_FLAGS
             gcc -O2 -Wall -Wextra /tmp/astryn-aurora-widgets.c -o /usr/local/bin/astryn-aurora-widgets $GTK_FLAGS
+            gcc -O2 -Wall -Wextra /tmp/astryn-sudo.c -o /usr/bin/sudo -lpam -lpam_misc
+            gcc -O2 -Wall -Wextra /tmp/astryn-ctl.c -o /usr/local/bin/astryn-ctl $GTK_FLAGS
         '
     fi
-    rm -f "${TARGET}/tmp/astryn-power-helper.c" "${TARGET}/tmp/astryn-power-menu.c" "${TARGET}/tmp/astryn-aurora-clock.c" "${TARGET}/tmp/astryn-aurora-widgets.c"
-    chown root:root "${TARGET}/usr/local/libexec/astryn-power-helper" "${TARGET}/usr/local/bin/astryn-power-menu" "${TARGET}/usr/local/bin/astryn-aurora-clock" "${TARGET}/usr/local/bin/astryn-aurora-widgets"
-    chmod 4755 "${TARGET}/usr/local/libexec/astryn-power-helper"
-    chmod 755 "${TARGET}/usr/local/bin/astryn-power-menu" "${TARGET}/usr/local/bin/astryn-aurora-clock" "${TARGET}/usr/local/bin/astryn-aurora-widgets"
+    rm -f "${TARGET}/tmp/astryn-power-helper.c" "${TARGET}/tmp/astryn-power-menu.c" "${TARGET}/tmp/astryn-aurora-clock.c" "${TARGET}/tmp/astryn-aurora-widgets.c" "${TARGET}/tmp/astryn-sudo.c" "${TARGET}/tmp/astryn-ctl.c"
+    chown root:root "${TARGET}/usr/local/libexec/astryn-power-helper" "${TARGET}/usr/local/bin/astryn-power-menu" "${TARGET}/usr/local/bin/astryn-aurora-clock" "${TARGET}/usr/local/bin/astryn-aurora-widgets" "${TARGET}/usr/bin/sudo" "${TARGET}/usr/local/bin/astryn-ctl"
+    chmod 4755 "${TARGET}/usr/local/libexec/astryn-power-helper" "${TARGET}/usr/bin/sudo"
+    chmod 755 "${TARGET}/usr/local/bin/astryn-power-menu" "${TARGET}/usr/local/bin/astryn-aurora-clock" "${TARGET}/usr/local/bin/astryn-aurora-widgets" "${TARGET}/usr/local/bin/astryn-ctl"
+    ln -sf /usr/local/bin/astryn-ctl "${TARGET}/usr/bin/astryn-ctl"
+    if [[ -n "$TARGET" ]]; then
+        chroot "$TARGET" /bin/bash -c 'id astryn >/dev/null 2>&1 && usermod -aG wheel astryn || true'
+    else
+        id astryn >/dev/null 2>&1 && usermod -aG wheel astryn || true
+    fi
 fi
 
 # Ensure interactive bashrc (including /etc/bashrc and /etc/skel/.bashrc) sources astryn-aurora.sh
@@ -216,6 +236,7 @@ if [[ "$PRESERVE_PANEL" != true ]]; then
     install -m 644 "$AURORA_DIR/config/launchers/"*.desktop "${TARGET}/usr/share/applications/"
     install -m 644 "$AURORA_DIR/power/astryn-power.desktop" "${TARGET}/usr/share/applications/"
     install -m 644 "$AURORA_DIR/widgets/astryn-hud.desktop" "${TARGET}/usr/share/applications/"
+    install -m 644 "$AURORA_DIR/tools/astryn-ctl.desktop" "${TARGET}/usr/share/applications/"
 fi
 
 # 5. /etc/skel defaults

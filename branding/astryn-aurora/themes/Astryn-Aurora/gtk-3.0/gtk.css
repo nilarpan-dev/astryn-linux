@@ -256,101 +256,105 @@ scale highlight {
 
 /*
  * ASTRYN AURORA
- * LightDM GTK Greeter — Cyber HUD Styling
+ * LightDM GTK Greeter — Aurora Glass HUD Styling
  */
 
 #panel_window {
-    background-image: linear-gradient(to bottom, rgba(12, 18, 24, 0.92), rgba(6, 10, 14, 0.92));
-    color: #DCEEF5;
-    border: 1px solid rgba(54, 221, 245, 0.25);
-    border-radius: 2px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.60);
-    margin: 10px 36px 0 36px;
-    padding: 4px 14px;
+    background-image: linear-gradient(90deg, rgba(8, 15, 29, 0.90), rgba(14, 26, 50, 0.90), rgba(20, 20, 48, 0.90));
+    color: #EDF7FF;
+    border-bottom: 1px solid rgba(54, 221, 245, 0.35);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.60);
+    padding: 4px 16px;
 }
 
 #panel_window menuitem,
 #panel_window button,
 #panel_window label {
-    color: #DCEEF5;
-    font-family: "DejaVu Sans Mono", monospace;
-    font-weight: 500;
-    border-radius: 2px;
-    transition: all 150ms ease;
+    color: #EDF7FF;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 160ms ease;
 }
 
 #panel_window button:hover,
 #panel_window menuitem:hover {
-    background-color: rgba(38, 125, 255, 0.18);
-    border: 1px solid #36DDF5;
-    color: #36DDF5;
+    background-image: linear-gradient(135deg, rgba(44, 245, 180, 0.20), rgba(54, 221, 245, 0.20));
+    color: #2CF5B4;
+}
+
+#login_window,
+#login_box,
+#content_frame,
+#buttonbox_frame {
+    background-color: transparent;
+    background-image: none;
+    border: none;
 }
 
 #login_window,
 #shutdown_dialog,
 #restart_dialog,
 #suspend_dialog {
-    background-color: rgba(6, 10, 16, 0.92);
-    background-image: none;
-    color: #DCEEF5;
+    background-image: linear-gradient(155deg, rgba(8, 15, 29, 0.92), rgba(14, 28, 52, 0.92), rgba(22, 20, 50, 0.92));
+    color: #EDF7FF;
     border: 1px solid rgba(54, 221, 245, 0.55);
-    border-radius: 3px;
-    box-shadow: 0 0 24px rgba(54, 221, 245, 0.16), 0 18px 48px rgba(0, 0, 0, 0.78);
+    border-radius: 16px;
+    box-shadow: 0 22px 58px rgba(0, 0, 0, 0.78);
     padding: 18px 22px;
 }
 
 #login_window #user_combobox button {
-    background-image: none;
-    background-color: #0D1620;
-    border: 1px solid #2A4A60;
-    border-radius: 2px;
+    background-image: linear-gradient(to bottom, #122642, #0B192E);
+    border: 1px solid #2A4F75;
+    border-radius: 10px;
     color: #EDF7FF;
-    font-family: "DejaVu Sans Mono", monospace;
     font-weight: 600;
-    padding: 6px 12px;
+    padding: 8px 14px;
+    transition: all 160ms ease;
 }
 
 #login_window #user_combobox button:hover {
     border-color: #36DDF5;
 }
 
-#login_window #password_entry {
-    background-color: #F4F8FA;
-    color: #081018;
-    border: 1px solid #36DDF5;
-    border-radius: 2px;
-    padding: 6px 10px;
-    font-family: "DejaVu Sans Mono", monospace;
-    caret-color: #081018;
+#login_window #prompt_entry,
+#login_window entry {
+    background-color: #060C18;
+    color: #EDF7FF;
+    border: 1px solid #2A4F75;
+    border-radius: 10px;
+    padding: 9px 12px;
+    caret-color: #2CF5B4;
+    transition: all 160ms ease;
 }
 
-#login_window #password_entry:focus {
-    border-color: #2CF5B4;
-    box-shadow: 0 0 0 2px rgba(44, 245, 180, 0.30);
+#login_window #prompt_entry:focus,
+#login_window entry:focus {
+    border-color: #36DDF5;
+    box-shadow: 0 0 0 2px rgba(54, 221, 245, 0.28);
 }
 
 #login_window #login_button {
-    background-image: linear-gradient(135deg, #102B42, #154A6E);
-    border: 1px solid #36DDF5;
-    border-radius: 2px;
-    color: #EDF7FF;
-    font-family: "DejaVu Sans Mono", monospace;
+    background-image: linear-gradient(135deg, #1AB88F 0%, #267DFF 60%, #A47CFF 100%);
+    border: 1px solid #2CF5B4;
+    border-radius: 10px;
+    color: #FFFFFF;
     font-weight: 700;
-    padding: 7px 18px;
+    padding: 9px 22px;
+    transition: all 160ms ease;
 }
 
 #login_window #login_button:hover {
-    background-image: linear-gradient(135deg, #1AA89A, #267DFF);
-    border-color: #2CF5B4;
-    color: #FFFFFF;
+    background-image: linear-gradient(135deg, #2CF5B4 0%, #36DDF5 60%, #B899FF 100%);
+    color: #06101D;
+    box-shadow: 0 0 16px rgba(44, 245, 180, 0.42);
 }
 
 #login_window #cancel_button {
-    background-image: none;
-    background-color: #0D1620;
+    background-image: linear-gradient(to bottom, #142640, #0D1A2D);
     border: 1px solid #2B4566;
-    border-radius: 2px;
-    color: #9BB8CC;
-    padding: 7px 14px;
+    border-radius: 10px;
+    color: #BFD4EC;
+    padding: 9px 16px;
 }
 

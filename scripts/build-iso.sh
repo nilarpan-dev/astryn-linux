@@ -54,7 +54,17 @@ fi
 
 cp -a "$SOURCE_ISO_ROOT/live/vmlinuz-7.1.8-astryn" "$WORK_ISO_ROOT/live/"
 
+install -d -m 755 "$WORK_ISO_ROOT/boot/grub/themes/astryn-aurora"
+cp -a "$ROOT/branding/astryn-aurora/grub/theme.txt" "$WORK_ISO_ROOT/boot/grub/themes/astryn-aurora/"
+cp -a "$ROOT/branding/astryn-aurora/grub/background.png" "$WORK_ISO_ROOT/boot/grub/themes/astryn-aurora/"
+
 cat > "$WORK_ISO_ROOT/boot/grub/grub.cfg" <<'EOF'
+insmod all_video
+insmod gfxterm
+insmod png
+set gfxmode=1920x1080,auto
+terminal_output gfxterm
+set theme=/boot/grub/themes/astryn-aurora/theme.txt
 set default=0
 set timeout=8
 

@@ -1,0 +1,25 @@
+#!/bin/sh
+# POSIX 'which' utility for Astryn Linux
+status=0
+for arg in "$@"; do
+    case "$arg" in
+        -a) ;;
+        -*) ;;
+        *)
+            found=""
+            old_ifs="$IFS"
+            IFS=":"
+            for dir in $PATH; do
+                [ -z "$dir" ] && dir="."
+                if [ -f "$dir/$arg" ] && [ -x "$dir/$arg" ]; then
+                    echo "$dir/$arg"
+                    found=1
+                    break
+                fi
+            done
+            IFS="$old_ifs"
+            [ -z "$found" ] && status=1
+            ;;
+    esac
+done
+exit "$status"

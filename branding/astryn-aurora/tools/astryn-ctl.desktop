@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Astryn Control Center
+Comment=Astryn Linux System Control Center & Diagnostics
+Exec=/usr/local/bin/astryn-ctl
+Icon=astryn-logo
+Terminal=false
+Categories=System;Settings;
