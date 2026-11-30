@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install Astryn Linux
+Comment=Install Astryn Linux Midnight Aurora to this PC
+Exec=xfce4-terminal --show-borders -e "su -c '/usr/local/sbin/astryn-install'"
+Icon=astryn-logo
+Terminal=false
+Categories=System;

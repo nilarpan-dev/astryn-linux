@@ -33,15 +33,26 @@ if [[ ! -f "$SOURCE_ISO_ROOT/live/vmlinuz-7.1.8-astryn" || ! -f "$SOURCE_ISO_ROO
 fi
 
 echo "==> Installing astryn-install into live-root..."
-install -d -m 755 "$LIVE_ROOT/usr/local/sbin"
+install -d -m 755 "$LIVE_ROOT/usr/local/sbin" "$LIVE_ROOT/usr/share/applications"
 install -m 755 "$ROOT/installer/astryn-install.sh" "$LIVE_ROOT/usr/local/sbin/astryn-install"
+install -m 644 "$ROOT/installer/astryn-install.desktop" "$LIVE_ROOT/usr/share/applications/astryn-install.desktop"
 
 echo "==> Preparing ISO staging tree at $WORK_ISO_ROOT..."
 rm -rf "$WORK_ISO_ROOT"
 install -d -m 755 "$WORK_ISO_ROOT/boot/grub" "$WORK_ISO_ROOT/live"
 
+echo "==> Updating live-initramfs for USB + CD-ROM boot..."
+if [[ -d "$ROOT/build/live-initramfs" && -f "$ROOT/installer/live-initramfs-init" ]]; then
+    if [[ ! -f "$ROOT/build/live-initramfs/init.orig" ]]; then
+        cp -a "$ROOT/build/live-initramfs/init" "$ROOT/build/live-initramfs/init.orig"
+    fi
+    install -m 755 "$ROOT/installer/live-initramfs-init" "$ROOT/build/live-initramfs/init"
+    (cd "$ROOT/build/live-initramfs" && find . -print0 | cpio --null -o -H newc | gzip -9 > "$WORK_ISO_ROOT/live/initramfs-7.1.8.img")
+else
+    cp -a "$SOURCE_ISO_ROOT/live/initramfs-7.1.8.img" "$WORK_ISO_ROOT/live/"
+fi
+
 cp -a "$SOURCE_ISO_ROOT/live/vmlinuz-7.1.8-astryn" "$WORK_ISO_ROOT/live/"
-cp -a "$SOURCE_ISO_ROOT/live/initramfs-7.1.8.img" "$WORK_ISO_ROOT/live/"
 
 cat > "$WORK_ISO_ROOT/boot/grub/grub.cfg" <<'EOF'
 set default=0
@@ -62,8 +73,8 @@ menuentry "Astryn Linux Midnight Aurora — Safe Graphics (nomodeset)" {
 }
 EOF
 
-echo "==> Compressing live-root to SquashFS (this may take a few minutes)..."
-mksquashfs "$LIVE_ROOT" "$WORK_ISO_ROOT/live/filesystem.squashfs" -comp zstd -noappend
+echo "==> Compressing live-root to SquashFS (gzip/zlib for kernel compatibility)..."
+mksquashfs "$LIVE_ROOT" "$WORK_ISO_ROOT/live/filesystem.squashfs" -comp gzip -noappend
 
 echo "==> Generating hybrid BIOS + UEFI ISO at $OUT_ISO..."
 grub-mkrescue -o "$OUT_ISO" "$WORK_ISO_ROOT"

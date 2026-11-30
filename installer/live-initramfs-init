@@ -1,0 +1,86 @@
+#!/bin/busybox sh
+
+PATH=/bin:/sbin
+export PATH
+
+echo "[Astryn Live] Starting..."
+
+mkdir -p /proc /sys /cdrom /lower /rw /newroot
+
+mount -t devtmpfs devtmpfs /dev || exec /bin/busybox sh
+exec </dev/console >/dev/console 2>&1
+
+mount -t proc proc /proc || exec /bin/busybox sh
+mount -t sysfs sysfs /sys || exec /bin/busybox sh
+
+echo "[Astryn Live] Searching for live media (CD-ROM / USB / NVMe / SATA)..."
+
+FOUND=0
+COUNT=0
+
+while [ "$COUNT" -lt 45 ]; do
+    for DEV in /dev/sr* /dev/sd* /dev/vd* /dev/nvme* /dev/mmcblk*; do
+        [ -b "$DEV" ] || continue
+
+        for FSTYPE in iso9660 vfat ext4; do
+            if mount -t "$FSTYPE" -o ro "$DEV" /cdrom 2>/dev/null; then
+                if [ -f /cdrom/live/filesystem.squashfs ]; then
+                    echo "[Astryn Live] Found live media on $DEV ($FSTYPE)."
+                    FOUND=1
+                    break 2
+                fi
+                umount /cdrom 2>/dev/null || true
+            fi
+        done
+    done
+
+    [ "$FOUND" -eq 1 ] && break
+    sleep 1
+    COUNT=$((COUNT + 1))
+done
+
+if [ "$FOUND" -ne 1 ]; then
+    echo "[Astryn Live] ERROR: Live media (/live/filesystem.squashfs) not found."
+    exec /bin/busybox sh
+fi
+
+mount -t squashfs -o loop,ro \
+    /cdrom/live/filesystem.squashfs /lower || exec /bin/busybox sh
+
+mount -t tmpfs -o mode=0755 tmpfs /rw || exec /bin/busybox sh
+
+mkdir -p /rw/upper /rw/work
+
+mount -t overlay overlay \
+    -o lowerdir=/lower,upperdir=/rw/upper,workdir=/rw/work \
+    /newroot || exec /bin/busybox sh
+
+mkdir -p /newroot/dev /newroot/proc /newroot/sys /newroot/run
+
+mount --bind /dev /newroot/dev || exec /bin/busybox sh
+mount --bind /proc /newroot/proc || exec /bin/busybox sh
+mount --bind /sys /newroot/sys || exec /bin/busybox sh
+
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /newroot/run ||
+    exec /bin/busybox sh
+
+mkdir -p /newroot/run/initramfs/cdrom /newroot/run/initramfs/lower /newroot/run/initramfs/rw
+
+mount --bind /cdrom /newroot/run/initramfs/cdrom ||
+    exec /bin/busybox sh
+mount --bind /lower /newroot/run/initramfs/lower ||
+    exec /bin/busybox sh
+mount --bind /rw /newroot/run/initramfs/rw ||
+    exec /bin/busybox sh
+
+if [ ! -x /newroot/sbin/init ]; then
+    echo "[Astryn Live] ERROR: systemd init is missing."
+    exec /bin/busybox sh
+fi
+
+echo "[Astryn Live] Starting Astryn Linux..."
+
+exec /bin/busybox switch_root /newroot /sbin/init
+
+echo "[Astryn Live] ERROR: switch_root failed."
+exec /bin/busybox sh

@@ -9,7 +9,7 @@
 
 ## Overall Progress
 
-- **Estimated Completion:** ~90% (Aurora Midnight theme, PNG icon theme, native C GTK3 desktop clock, home-screen System Monitor widget, GTK3 power menu + scoped `astryn-power-helper`, `1920×1080` LightDM display config, and terminal logo/specs/creator banner deployed and verified inside the running `Astryn Linux 01` VM. Remaining: rebuild release ISO with the latest C widgets, add `dosfstools` (`mkfs.vfat`) for blank-disk `astryn-install` testing, and test on a blank QEMU disk before physical hardware).
+- **Estimated Completion:** ~95% (Universal USB-bootable `build/astryn-midnight-aurora-release-amd64.iso` built with `gzip` SquashFS, USB/NVMe/SATA `live-initramfs` scanning, `mkfs.vfat`, `astryn-ssh-keygen.service`, and `--removable --no-nvram` UEFI GRUB installer; tested end-to-end by booting the ISO as a USB drive in UEFI QEMU, running `astryn-install` onto a blank 12 GB disk, and booting the newly installed disk independently with `lightdm` active).
 - **Current Milestone:** Deployed to `live-root` & `astryn-target.qcow2`, ISO built, and target VM boot verified — ready for interactive desktop & installer testing.
 
 ---
@@ -24,10 +24,10 @@
 | Phase 4 | Integrate desktop into `build/live-root` | Done | Deployed via `sudo ./scripts/apply-aurora-theme.sh --live-root` (backup at `var/backups/astryn-aurora-20261130-012120`) |
 | Phase 5 | Deploy finished system to `astryn-target.qcow2` | Done | Deployed via `/dev/nbd1p2` (`var/backups/astryn-aurora-20261130-012219`) |
 | Phase 6 | Update & validate `scripts/run-astryn.sh` | Done | Updated to `virtio-vga,xres=1920,yres=1080`; target disk booted and verified |
-| Phase 7 | Build live & installable ISO + Installer | Done | Built `build/astryn-midnight-aurora-release-amd64.iso` (`sha256: b74452a4550819d3f48e348e515e8cafb5fd371f98c8c81a13e630f01ca7bca3`) |
-| Phase 8 | Test BIOS & UEFI live boot | Partial | UEFI GRUB 2.12 + kernel/initramfs boot verified in QEMU; live SSH timed out (awaiting GUI inspection) |
-| Phase 9 | Test installation onto blank virtual disk | Pending (`dosfstools`) | `installer/astryn-install.sh` syntax-verified; `live-root` needs `dosfstools` (`mkfs.vfat`) for UEFI ESP formatting |
-| Phase 10 | Test installed system & first boot | Done (Headless SSH) | `astryn-target.qcow2` booted via OVMF; `lightdm` active, `libinput` mouse/tablet loaded, `Astryn-Aurora` verified |
+| Phase 7 | Build live & installable ISO + Installer | Done | Built `build/astryn-midnight-aurora-release-amd64.iso` (`sha256: 3a8c63918c82caf55c834f0ac52af05caa23f894a2bec1aa4409c8b9d77bb4e3`) |
+| Phase 8 | Test BIOS & UEFI live boot | Done (UEFI USB) | Booted ISO as `usb-storage` in UEFI QEMU; `lightdm` active, SSH host keys auto-generated |
+| Phase 9 | Test installation onto blank virtual disk | Done (UEFI) | Ran `astryn-install` onto blank 12 GB `/dev/vda`; GPT + FAT32 `ASTRYN_EFI` + ext4 `ASTRYN_ROOT` + GRUB `--removable --no-nvram` succeeded |
+| Phase 10 | Test installed system & first boot | Done | Booted newly installed 12 GB disk without ISO; `astryn-pc` booted with `lightdm` active, `/boot/efi` mounted, and all Aurora binaries present |
 | Phase 11 | Prepare physical USB release instructions | Done | Added `docs/USB-INSTALLATION.md` |
 | Phase 12 | Prepare GitHub docs & release | Ready for Review | `README.md`, `CHANGELOG.md`, `.gitignore` verified; awaiting final test results before `git push` |
 

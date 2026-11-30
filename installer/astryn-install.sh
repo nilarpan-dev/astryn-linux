@@ -222,18 +222,25 @@ elif systemctl list-unit-files | grep -q systemd-networkd.service; then
 fi
 CHROOT_EOF
 
-    # Ensure kernel & initramfs are in /boot if booted from live ISO
-    if [[ -d /live ]] && ls /live/vmlinuz* >/dev/null 2>&1; then
-        cp -a /live/vmlinuz* "$MOUNT_DIR/boot/" || true
-        cp -a /live/initramfs* "$MOUNT_DIR/boot/" || true
-    fi
+    # Ensure kernel is in /boot if booted from live ISO
+    for kdir in /run/initramfs/cdrom/live /live; do
+        if [[ -d "$kdir" ]] && ls "$kdir"/vmlinuz* >/dev/null 2>&1; then
+            cp -a "$kdir"/vmlinuz* "$MOUNT_DIR/boot/" || true
+            break
+        fi
+    done
 
     echo "==> Installing GRUB bootloader ($BOOT_MODE)..."
     if [[ "$BOOT_MODE" == "uefi" ]]; then
-        chroot "$MOUNT_DIR" grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Astryn --recheck
-        # Also populate UEFI fallback path for broad laptop compatibility
+        if chroot "$MOUNT_DIR" bash -c 'command -v efibootmgr >/dev/null 2>&1'; then
+            chroot "$MOUNT_DIR" grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Astryn --recheck || \
+            chroot "$MOUNT_DIR" grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --no-nvram
+        else
+            chroot "$MOUNT_DIR" grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --no-nvram
+        fi
+        # Ensure UEFI fallback path exists for broad PC/laptop compatibility
         mkdir -p "$MOUNT_DIR/boot/efi/EFI/BOOT"
-        if [[ -f "$MOUNT_DIR/boot/efi/EFI/Astryn/grubx64.efi" ]]; then
+        if [[ -f "$MOUNT_DIR/boot/efi/EFI/Astryn/grubx64.efi" && ! -f "$MOUNT_DIR/boot/efi/EFI/BOOT/BOOTX64.EFI" ]]; then
             cp -f "$MOUNT_DIR/boot/efi/EFI/Astryn/grubx64.efi" "$MOUNT_DIR/boot/efi/EFI/BOOT/BOOTX64.EFI"
         fi
     else

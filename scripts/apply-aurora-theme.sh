@@ -169,6 +169,11 @@ install -m 644 "$AURORA_DIR/config/10-astryn-display.conf" "${TARGET}/etc/X11/xo
 install -m 644 "$AURORA_DIR/power/10-astryn-power.rules" "${TARGET}/etc/polkit-1/rules.d/10-astryn-power.rules"
 install -m 644 "$AURORA_DIR/widgets/astryn-aurora-clock.desktop" "${TARGET}/etc/xdg/autostart/astryn-aurora-clock.desktop"
 install -m 644 "$AURORA_DIR/widgets/astryn-aurora-widgets.desktop" "${TARGET}/etc/xdg/autostart/astryn-aurora-widgets.desktop"
+if [[ -d "${TARGET}/usr/lib/systemd/system" ]]; then
+    install -m 644 "$AURORA_DIR/config/astryn-ssh-keygen.service" "${TARGET}/usr/lib/systemd/system/astryn-ssh-keygen.service"
+    install -d -m 755 "${TARGET}/etc/systemd/system/multi-user.target.wants"
+    ln -sf /usr/lib/systemd/system/astryn-ssh-keygen.service "${TARGET}/etc/systemd/system/multi-user.target.wants/astryn-ssh-keygen.service"
+fi
 
 # Compile strictly-scoped setuid-root power helper + native GTK3 C widgets inside target
 if [[ -x "${TARGET}/usr/bin/gcc" ]]; then
