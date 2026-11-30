@@ -256,84 +256,101 @@ scale highlight {
 
 /*
  * ASTRYN AURORA
- * LightDM GTK Greeter Styling
+ * LightDM GTK Greeter — Cyber HUD Styling
  */
 
 #panel_window {
-    background-image: linear-gradient(90deg, rgba(6, 12, 24, 0.85), rgba(12, 22, 42, 0.85), rgba(18, 18, 44, 0.85));
-    color: #EDF7FF;
-    border-bottom: 1px solid rgba(44, 245, 180, 0.35);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    background-image: linear-gradient(to bottom, rgba(12, 18, 24, 0.92), rgba(6, 10, 14, 0.92));
+    color: #DCEEF5;
+    border: 1px solid rgba(54, 221, 245, 0.25);
+    border-radius: 2px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.60);
+    margin: 10px 36px 0 36px;
+    padding: 4px 14px;
 }
 
 #panel_window menuitem,
 #panel_window button,
 #panel_window label {
-    color: #EDF7FF;
+    color: #DCEEF5;
+    font-family: "DejaVu Sans Mono", monospace;
     font-weight: 500;
+    border-radius: 2px;
+    transition: all 150ms ease;
+}
+
+#panel_window button:hover,
+#panel_window menuitem:hover {
+    background-color: rgba(38, 125, 255, 0.18);
+    border: 1px solid #36DDF5;
+    color: #36DDF5;
 }
 
 #login_window,
 #shutdown_dialog,
-#restart_dialog {
-    background-image: linear-gradient(155deg, rgba(10, 20, 38, 0.92), rgba(14, 24, 48, 0.92), rgba(20, 20, 48, 0.92));
-    color: #EDF7FF;
-    border: 1px solid rgba(44, 245, 180, 0.45);
-    border-radius: 18px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
-    padding: 16px;
-}
-
-#login_window #user_image,
-#login_window #user_image_border {
-    border-radius: 999px;
-    border: 2px solid rgba(44, 245, 180, 0.65);
-    background-color: rgba(6, 12, 24, 0.80);
-    padding: 4px;
+#restart_dialog,
+#suspend_dialog {
+    background-color: rgba(6, 10, 16, 0.92);
+    background-image: none;
+    color: #DCEEF5;
+    border: 1px solid rgba(54, 221, 245, 0.55);
+    border-radius: 3px;
+    box-shadow: 0 0 24px rgba(54, 221, 245, 0.16), 0 18px 48px rgba(0, 0, 0, 0.78);
+    padding: 18px 22px;
 }
 
 #login_window #user_combobox button {
-    background-image: linear-gradient(to bottom, #11233B, #0B1729);
-    border: 1px solid #234263;
-    border-radius: 10px;
+    background-image: none;
+    background-color: #0D1620;
+    border: 1px solid #2A4A60;
+    border-radius: 2px;
     color: #EDF7FF;
+    font-family: "DejaVu Sans Mono", monospace;
     font-weight: 600;
-    padding: 8px 14px;
+    padding: 6px 12px;
+}
+
+#login_window #user_combobox button:hover {
+    border-color: #36DDF5;
 }
 
 #login_window #password_entry {
-    background-color: rgba(6, 11, 22, 0.92);
-    color: #EDF7FF;
-    border: 1px solid #244366;
-    border-radius: 10px;
-    padding: 9px 14px;
-    caret-color: #2CF5B4;
+    background-color: #F4F8FA;
+    color: #081018;
+    border: 1px solid #36DDF5;
+    border-radius: 2px;
+    padding: 6px 10px;
+    font-family: "DejaVu Sans Mono", monospace;
+    caret-color: #081018;
 }
 
 #login_window #password_entry:focus {
     border-color: #2CF5B4;
-    box-shadow: 0 0 0 2px rgba(44, 245, 180, 0.25);
+    box-shadow: 0 0 0 2px rgba(44, 245, 180, 0.30);
 }
 
 #login_window #login_button {
-    background-image: linear-gradient(135deg, #1AB88F 0%, #1F9CE0 60%, #7C5CFF 100%);
-    border: 1px solid #2CF5B4;
-    border-radius: 10px;
-    color: #FFFFFF;
+    background-image: linear-gradient(135deg, #102B42, #154A6E);
+    border: 1px solid #36DDF5;
+    border-radius: 2px;
+    color: #EDF7FF;
+    font-family: "DejaVu Sans Mono", monospace;
     font-weight: 700;
-    padding: 9px 20px;
+    padding: 7px 18px;
 }
 
 #login_window #login_button:hover {
-    background-image: linear-gradient(135deg, #2CF5B4 0%, #36E2F8 60%, #9D7BFF 100%);
-    color: #06101D;
+    background-image: linear-gradient(135deg, #1AA89A, #267DFF);
+    border-color: #2CF5B4;
+    color: #FFFFFF;
 }
 
 #login_window #cancel_button {
-    background-image: linear-gradient(to bottom, #162842, #0F1C30);
+    background-image: none;
+    background-color: #0D1620;
     border: 1px solid #2B4566;
-    border-radius: 10px;
-    color: #BFD4EC;
-    padding: 9px 16px;
+    border-radius: 2px;
+    color: #9BB8CC;
+    padding: 7px 14px;
 }
 
