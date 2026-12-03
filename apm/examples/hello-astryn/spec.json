@@ -1,0 +1,9 @@
+{
+  "name": "hello-astryn",
+  "version": "0.1.0",
+  "release": "1",
+  "architecture": "noarch",
+  "description": "A tiny test program used to validate the APM package lifecycle",
+  "license": "MIT",
+  "dependencies": []
+}
