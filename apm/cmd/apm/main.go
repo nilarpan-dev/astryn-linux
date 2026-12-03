@@ -127,7 +127,7 @@ func parseFlagsAnywhere(fs *flag.FlagSet, args []string) error {
 }
 
 func rootFlag(fs *flag.FlagSet) *string {
-	return fs.String("root", "", "explicit test installation root (required; / is blocked)")
+	return fs.String("root", "/", "target installation root (defaults to / on Astryn Linux)")
 }
 
 func runBuild(args []string) error {
@@ -199,8 +199,8 @@ func runInstall(args []string) error {
 	if err := parseFlagsAnywhere(fs, args); err != nil {
 		return err
 	}
-	if *root == "" || fs.NArg() != 1 {
-		return errors.New("usage: apm install --root TEST_ROOT (FILE.apkg | PACKAGE_NAME)")
+	if fs.NArg() != 1 {
+		return errors.New("usage: apm install [--root ROOT] (FILE.apkg | PACKAGE_NAME)")
 	}
 	installed, err := apm.InstallFromStore(*root, fs.Arg(0), *paths)
 	if err != nil {
@@ -217,27 +217,27 @@ func runInstall(args []string) error {
 func runRemove(args []string) error {
 	fs := flag.NewFlagSet("remove", flag.ContinueOnError)
 	root := rootFlag(fs)
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnywhere(fs, args); err != nil {
 		return err
 	}
-	if *root == "" || fs.NArg() != 1 {
-		return errors.New("usage: apm remove --root TEST_ROOT PACKAGE_NAME")
+	if fs.NArg() != 1 {
+		return errors.New("usage: apm remove [--root ROOT] PACKAGE_NAME")
 	}
 	if err := apm.Remove(*root, fs.Arg(0)); err != nil {
 		return err
 	}
-	fmt.Println("Package removed from test root.")
+	fmt.Println("Package removed.")
 	return nil
 }
 
 func runList(args []string) error {
 	fs := flag.NewFlagSet("list", flag.ContinueOnError)
 	root := rootFlag(fs)
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnywhere(fs, args); err != nil {
 		return err
 	}
-	if *root == "" || fs.NArg() != 0 {
-		return errors.New("usage: apm list --root TEST_ROOT")
+	if fs.NArg() != 0 {
+		return errors.New("usage: apm list [--root ROOT]")
 	}
 	packages, err := apm.List(*root)
 	if err != nil {

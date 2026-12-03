@@ -111,9 +111,17 @@ func validateLinkTarget(linkPath, target string) error {
 	return nil
 }
 
+func isAstrynSystem() bool {
+	b, err := os.ReadFile("/etc/os-release")
+	if err != nil {
+		return false
+	}
+	return strings.Contains(strings.ToLower(string(b)), "astryn")
+}
+
 func safeRoot(root string) (string, error) {
 	if strings.TrimSpace(root) == "" {
-		return "", fmt.Errorf("an explicit test root is required")
+		return "", fmt.Errorf("an explicit target root is required")
 	}
 	abs, err := filepath.Abs(root)
 	if err != nil {
@@ -121,7 +129,10 @@ func safeRoot(root string) (string, error) {
 	}
 	clean := filepath.Clean(abs)
 	if clean == string(filepath.Separator) {
-		return "", fmt.Errorf("APM 0.1 refuses to modify /; only an isolated test root is allowed")
+		if os.Geteuid() != 0 || !isAstrynSystem() {
+			return "", fmt.Errorf("APM refuses to modify / on non-Astryn hosts or without root privileges; use --root TEST_ROOT")
+		}
+		return clean, nil
 	}
 	st, err := os.Lstat(clean)
 	if err != nil {

@@ -53,15 +53,25 @@ func validateRepoURL(rawURL string, allowInsecureHTTP bool) (string, error) {
 	}
 	switch strings.ToLower(u.Scheme) {
 	case "https":
+		if u.Host == "" {
+			return "", fmt.Errorf("repository URL %q is missing a host", rawURL)
+		}
 	case "http":
 		if !allowInsecureHTTP || !isLoopbackHost(u.Host) {
 			return "", fmt.Errorf("repository URL %q must use HTTPS (HTTP is only allowed for explicitly enabled loopback test servers)", rawURL)
 		}
+		if u.Host == "" {
+			return "", fmt.Errorf("repository URL %q is missing a host", rawURL)
+		}
+	case "file":
+		if u.Path == "" || !strings.HasPrefix(u.Path, "/") {
+			return "", fmt.Errorf("file repository URL %q must use an absolute path", rawURL)
+		}
+		u.RawQuery = ""
+		u.Fragment = ""
+		return strings.TrimRight(u.String(), "/"), nil
 	default:
 		return "", fmt.Errorf("unsupported repository URL scheme %q", u.Scheme)
-	}
-	if u.Host == "" {
-		return "", fmt.Errorf("repository URL %q is missing a host", rawURL)
 	}
 	u.RawQuery = ""
 	u.Fragment = ""
@@ -197,6 +207,13 @@ func newHTTPClient(allowInsecureHTTP bool) *http.Client {
 }
 
 func fetchBoundedBytes(client *http.Client, targetURL string, maxBytes int64) ([]byte, error) {
+	if strings.HasPrefix(strings.ToLower(targetURL), "file://") {
+		u, err := url.Parse(targetURL)
+		if err != nil {
+			return nil, err
+		}
+		return readBoundedFile(u.Path, maxBytes)
+	}
 	resp, err := client.Get(targetURL)
 	if err != nil {
 		return nil, err

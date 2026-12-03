@@ -197,15 +197,26 @@ func DownloadPackage(paths StorePaths, name string) (string, RepoPackageResult, 
 	}()
 
 	pkgURL := res.Repo.URL + "/" + res.Package.RelativePath
-	client := newHTTPClient(res.Repo.AllowInsecureHTTP)
-	resp, err := client.Get(pkgURL)
-	if err != nil {
-		return "", RepoPackageResult{}, fmt.Errorf("download %s: %w", pkgURL, err)
+	var reader io.ReadCloser
+	if strings.HasPrefix(strings.ToLower(pkgURL), "file://") {
+		f, err := os.Open(strings.TrimPrefix(pkgURL, "file://"))
+		if err != nil {
+			return "", RepoPackageResult{}, fmt.Errorf("open %s: %w", pkgURL, err)
+		}
+		reader = f
+	} else {
+		client := newHTTPClient(res.Repo.AllowInsecureHTTP)
+		resp, err := client.Get(pkgURL)
+		if err != nil {
+			return "", RepoPackageResult{}, fmt.Errorf("download %s: %w", pkgURL, err)
+		}
+		if resp.StatusCode != http.StatusOK {
+			resp.Body.Close()
+			return "", RepoPackageResult{}, fmt.Errorf("HTTP %d downloading %s", resp.StatusCode, pkgURL)
+		}
+		reader = resp.Body
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return "", RepoPackageResult{}, fmt.Errorf("HTTP %d downloading %s", resp.StatusCode, pkgURL)
-	}
+	defer reader.Close()
 
 	h := sha256.New()
 	mw := io.MultiWriter(tmp, h)
@@ -213,7 +224,7 @@ func DownloadPackage(paths StorePaths, name string) (string, RepoPackageResult, 
 	if limit > maxPackageSize {
 		return "", RepoPackageResult{}, fmt.Errorf("package %s exceeds maximum allowed size", res.Package.Name)
 	}
-	n, err := io.Copy(mw, io.LimitReader(resp.Body, limit+1))
+	n, err := io.Copy(mw, io.LimitReader(reader, limit+1))
 	if err != nil {
 		return "", RepoPackageResult{}, fmt.Errorf("download %s: %w", pkgURL, err)
 	}
